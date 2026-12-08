@@ -13,4 +13,4 @@
     - name: Run Program
       become: yes
       command: docker build -t url-shortener .
-      command: docker run -d --name url-shortener -p 3000:3000 url-shortener
+      command: docker run -d --name url-shortener -p SOMEPORT:SOMEPORT url-shortener
