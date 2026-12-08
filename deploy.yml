@@ -1,0 +1,16 @@
+- hosts: all
+  become: no
+  become_method: sudo
+  tasks:
+    - name: Install Docker
+      become: yes
+      command: ansible-galaxy role install geerlingguy.docker
+
+    - name: Clone Repo
+      become: yes
+      command: git clone https://github.com/ThePotatoBunch/F26-devops-final.git
+
+    - name: Run Program
+      become: yes
+      command: docker build -t url-shortener .
+      command: docker run -d --name url-shortener -p 3000:3000 url-shortener
