@@ -10,7 +10,10 @@
       become: yes
       command: git clone https://github.com/ThePotatoBunch/F26-devops-final.git
 
-    - name: Run Program
+    - name: Build container
       become: yes
       command: docker build -t url-shortener .
+
+    - name: Run container
+      become: yes
       command: docker run -d --name url-shortener -p SOMEPORT:SOMEPORT url-shortener
